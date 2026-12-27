@@ -1,0 +1,12 @@
+class Solution:
+    def productExceptSelf(self, nums: List[int]) -> List[int]:
+        left = right = 1
+        res = [1] * len(nums)
+
+        for i in range(len(nums)):
+            res[i] *= left
+            left *= nums[i]
+            res[~i] *= right            
+            right *= nums[~i]
+
+        return res
